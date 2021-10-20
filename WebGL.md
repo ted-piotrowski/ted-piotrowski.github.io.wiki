@@ -1,0 +1,3 @@
+## Why do we call `gl.clear()`?
+
+Every time you call `drawArray()`, the canvas refreshes so there is no need to `clear()` the contents before drawing. `clear()` communicates to the GPU that the allocated buffer can be garbage collected? When a browser renders a WebGL canvas, it takes the draw buffer and composites it with the rest of the website. It then `clear()`s the buffer so it can be cleaned up. Until the buffer is drawn to again, the website will use the last available rendering and keep displaying it on the page. If you set `preserveDrawingBuffer` to true, the HTML compositor will always generate a new rendering for each compositor pass. This can lead to performance issues.
