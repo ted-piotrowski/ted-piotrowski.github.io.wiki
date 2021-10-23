@@ -25,3 +25,7 @@ The front pixel color will be multiplied down or darkened by 50% and the back pi
 Now, for what I think is performance reasons, OpenGL and WebGL can `premultiply` the `r, g, b` values by `alpha` so when we place a WebGL canvas above another color like the webpage background, we only need to perform multiplication on the background pixels and add:
 
 `(pre-r, pre-g, pre-b) + (r * (1 - alpha), g * (1 - alpha), b * (1 - alpha))`
+
+## Why a WebGL loop execution time is independent of iterations
+
+https://stackoverflow.com/questions/56840603/glsl-while-loop-performance-is-independent-from-work-done-inside-of-it
